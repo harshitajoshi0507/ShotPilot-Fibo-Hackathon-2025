@@ -1,7 +1,7 @@
 import { GoalRequest, PlanResult, Shot } from "./types";
 
 const shotTemplates: Array<
-  Omit<Shot, "id" | "description" | "palette" | "subject" | "background" | "negativePrompts" | "seed">
+  Omit<Shot, "id" | "description" | "palette" | "negativePrompts" | "seed">
 > = [
   {
     title: "Hero wide",
