@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Adaptive Brand Scene Director (FIBO Hackathon)
 
-## Getting Started
+Goal → structured JSON shot recipes → deterministic renders with Bria FIBO. The UI lets you:
+- Capture campaign goal, brand colors, tone, region, deliverables.
+- Auto-plan a shot list with camera/FOV/lighting/palette/seed controls.
+- View the exact JSON recipe per shot (diffable, deterministic).
+- Render via FIBO API (or placeholders if keys are missing).
 
-First, run the development server:
-
+### Quick start
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment
+Create `.env.local` (values are examples):
+```
+FIBO_API_BASE=https://api.bria.ai/v1
+FIBO_API_KEY=your_api_key_here
+```
+If these are omitted, the app returns placeholder images but still shows the JSON payload it would send.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### API surface
+- `POST /api/plan` — build deterministic shot list from goal/brand inputs.
+- `POST /api/render` — send shot recipes to FIBO (or fallback to placeholders).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### What to demo
+- Enter a goal → plan → adjust FOV/lens/lighting/palette/seed → render.
+- Show JSON boxes to highlight controllability.
+- Export images + JSON by saving the page results (or hook up to storage if desired).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Notes
+- Remote images permitted in `next.config.ts` for placeholder and common inference hosts.
+- UI is minimal on purpose: it surfaces parameters and JSON clearly for judges.
